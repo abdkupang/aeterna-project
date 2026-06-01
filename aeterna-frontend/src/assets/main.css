@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-obsidian-900 bg-aeterna-50 antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-aeterna-400 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-aeterna-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-aeterna-400 rounded-full;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-obsidian-950 text-white font-body font-medium text-sm tracking-wide rounded-none transition-all duration-200 hover:bg-aeterna-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent text-obsidian-900 font-body font-medium text-sm tracking-wide border border-obsidian-900 rounded-none transition-all duration-200 hover:bg-obsidian-950 hover:text-white active:scale-[0.98] disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-obsidian-700 font-body text-sm transition-colors hover:text-aeterna-700;
+  }
+
+  .card {
+    @apply bg-white border border-aeterna-100 transition-shadow hover:shadow-md;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white border border-aeterna-200 text-obsidian-900 font-body text-sm placeholder-obsidian-400 focus:outline-none focus:border-obsidian-900 transition-colors;
+  }
+
+  .label {
+    @apply block text-xs font-body font-medium text-obsidian-600 uppercase tracking-widest mb-2;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl lg:text-5xl font-light text-obsidian-950;
+  }
+
+  .section-subtitle {
+    @apply font-body text-obsidian-500 text-sm md:text-base;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 text-xs font-mono font-medium rounded-sm;
+  }
+
+  .divider {
+    @apply border-t border-aeterna-200;
+  }
+
+  .prose-aeterna {
+    @apply font-body text-obsidian-700 leading-relaxed;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+
+  .opacity-0-init { opacity: 0; }
+
+  .clip-diagonal {
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+  }
+}
+
+/* Product image hover zoom */
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+.product-image {
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
